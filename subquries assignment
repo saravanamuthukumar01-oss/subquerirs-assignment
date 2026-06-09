@@ -1,0 +1,29 @@
+# subqueries assingment
+
+create table students (
+    id int primary key,
+    name varchar(50),
+    subject varchar(50),
+    mark int,
+    course varchar(50)
+);
+
+insert into students values
+(1, 'Sanjay', 'Maths', 75, 'BCA'),
+(2, 'Kumar', 'Science', 45, 'BCA'),
+(3, 'Ravi', 'English', 60, 'BSc'),
+(4, 'Priya', 'Maths', 85, 'BSc'),
+(5, 'Anu', 'Science', 50, 'BCom');
+
+select *from students
+where mark > (
+    select avg(mark)
+    from students
+);
+
+select *from students
+where id in (
+    select id
+    from students
+    where mark > 50
+);
